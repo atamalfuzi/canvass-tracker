@@ -246,7 +246,7 @@
 
             <div id="followup" class="tab-content">
                 <div class="filter-box">
-                    <input type="text" id="followup-search" placeholder="Search address..." onkeyup="analytics.filterFollowups()">
+                    <input type="text" id="followup-search" placeholder="Search address..." onkeyup="analytics.filterRows('followup-search', 'followup-table-body')">
                     <button onclick="analytics.exportFollowupsCSV()">Export CSV</button>
                 </div>
                 <table class="records-table">
@@ -267,8 +267,8 @@
 
             <div id="lawnsigns" class="tab-content">
                 <div class="filter-box">
-                    <input type="text" id="lawn-sign-search" placeholder="Search lawn signs..." onkeyup="analytics.filterLawnSigns()">
-                    <button onclick="analytics.filterLawnSigns()">Search</button>
+                    <input type="text" id="lawn-sign-search" placeholder="Search lawn signs..." onkeyup="analytics.filterRows('lawn-sign-search', 'lawn-sign-table-body')">
+                    <button onclick="analytics.filterRows('lawn-sign-search', 'lawn-sign-table-body')">Search</button>
                     <button onclick="analytics.exportLawnSignsCSV()">Export CSV</button>
                 </div>
                 <table class="records-table">
@@ -990,7 +990,6 @@
                     });
                 }
 
-                this.saveCache('selectedTargets', this.selectedTargets);
                 this.renderSelectedList();
                 this.drawMapLayers({ fit: false });
             },
@@ -1172,7 +1171,6 @@
                 const route = this.findSavedRoute(routeId);
                 if (!route) return;
                 this.selectedTargets = [...(route.targets || [])];
-                this.saveCache('selectedTargets', this.selectedTargets);
                 this.renderSelectedList();
                 this.drawMapLayers({ fit: false });
             },
@@ -1209,9 +1207,9 @@
                 });
             },
 
-            filterFollowups() {
-                const query = document.getElementById('followup-search').value.toLowerCase();
-                Array.from(document.getElementById('followup-table-body').rows).forEach(row => {
+            filterRows(searchId, tableBodyId) {
+                const query = document.getElementById(searchId).value.toLowerCase();
+                Array.from(document.getElementById(tableBodyId).rows).forEach(row => {
                     row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
                 });
             },
@@ -1237,13 +1235,6 @@
                         <td>${escapeHtml(row.notes || '')}</td>
                     `;
                     tbody.appendChild(tr);
-                });
-            },
-
-            filterLawnSigns() {
-                const query = document.getElementById('lawn-sign-search').value.toLowerCase();
-                Array.from(document.getElementById('lawn-sign-table-body').rows).forEach(row => {
-                    row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
                 });
             },
 
